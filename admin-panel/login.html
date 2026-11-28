@@ -1,68 +1,65 @@
 
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Connexion Admin - YOUS CD SERVER</title>
+<title>Connexion - YOUS CD SERVER</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;
-min-height:100vh;
-display:flex;
-align-items:center;
-justify-content:center;
-background:#100b18;
-color:white;
-font-family:Arial,sans-serif;
-padding:20px;
-}
-.login{
-width:100%;
-max-width:380px;
-background:#21152e;
-border:1px solid #9333ea;
-border-radius:16px;
-padding:28px;
-text-align:center;
-}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#100b18;color:white;font-family:Arial;padding:20px}
+.login{width:100%;max-width:380px;background:#21152e;border:1px solid #9333ea;border-radius:16px;padding:28px;text-align:center}
 h1{color:#d8b4fe}
 p{color:#c4b5fd}
-input{
-width:100%;
-padding:14px;
-margin:10px 0;
-border-radius:8px;
-border:1px solid #7134a5;
-background:#100b18;
-color:white;
-font-size:16px;
-}
-button{
-width:100%;
-padding:14px;
-margin-top:12px;
-border:0;
-border-radius:8px;
-background:#9333ea;
-color:white;
-font-size:16px;
-font-weight:bold;
-}
-#message{color:#fca5a5}
+input{width:100%;padding:14px;margin:10px 0;border-radius:8px;border:1px solid #7134a5;background:#100b18;color:white;font-size:16px}
+button{width:100%;padding:14px;margin-top:12px;border:0;border-radius:8px;background:#9333ea;color:white;font-size:16px;font-weight:bold}
+#message{font-size:14px}
 </style>
 </head>
 <body>
 <div class="login">
 <h1>💜 YOUS CD SERVER</h1>
 <p>ESPACE ADMINISTRATEUR</p>
-<form onsubmit="event.preventDefault();document.getElementById('message').textContent='Authentification à connecter au serveur sécurisé.';">
-<input type="text" placeholder="Identifiant administrateur" required>
-<input type="password" placeholder="Mot de passe" required>
+<form id="loginForm">
+<input id="email" type="email" placeholder="Adresse e-mail" required>
+<input id="password" type="password" placeholder="Mot de passe" required>
 <button type="submit">SE CONNECTER</button>
 </form>
 <p id="message"></p>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ubakawjkkduzicmblsub.supabase.co";
+const SUPABASE_KEY = "sb_publishable_T_6_cfZBmwApDGS8CIMIjg_0-pD8DOn";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+document.getElementById("loginForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("message");
+  message.textContent = "Connexion en cours...";
+
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Identifiants incorrects ou connexion impossible.";
+    return;
+  }
+
+  window.location.href = "index.html";
+});
+</script>
 </body>
 </html>
