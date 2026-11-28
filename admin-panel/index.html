@@ -1,76 +1,109 @@
 
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>YOUS CD SERVER</title>
+<title>YOUS CD SERVER - Administration</title>
 <style>
-body {
-  background:#100b18;
-  color:white;
-  font-family:Arial,sans-serif;
-  text-align:center;
-  margin:0;
-}
-header {
-  background:#241238;
-  padding:25px;
-  border-bottom:3px solid #a855f7;
-}
-h1 {color:#c084fc;}
-.panel {
-  background:#21152e;
-  border:1px solid #7134a5;
-  border-radius:12px;
-  padding:20px;
-  margin:15px auto;
-  max-width:450px;
-}
-button {
-  background:#9333ea;
-  color:white;
-  border:0;
-  border-radius:8px;
-  padding:12px 18px;
-  margin:5px;
-  font-size:16px;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#100b18;color:white;font-family:Arial,sans-serif}
+header{background:#241238;padding:22px;text-align:center;border-bottom:3px solid #a855f7}
+h1{color:#d8b4fe;margin:0}
+header p{color:#c4b5fd}
+main{max-width:750px;margin:auto;padding:18px}
+h2{color:#d8b4fe}
+.card{background:#21152e;border:1px solid #7134a5;border-radius:12px;padding:18px;margin:14px 0}
+button{background:#9333ea;color:white;border:0;border-radius:8px;padding:12px;margin:5px;font-size:15px}
+.stat{font-size:27px;font-weight:bold;color:#d8b4fe}
+#dashboard{display:none}
+#status{text-align:center;padding:35px;color:#d8b4fe}
+footer{text-align:center;color:#a78bfa;padding:25px}
 </style>
 </head>
 <body>
+
+<div id="status">Vérification de ton accès administrateur...</div>
+
+<div id="dashboard">
 <header>
 <h1>💜 YOUS CD SERVER</h1>
-<p>Panneau communautaire</p>
+<p>TABLEAU DE BORD ADMINISTRATEUR</p>
+<p>👑 Yous admi</p>
+<button id="logout">Se déconnecter</button>
 </header>
+
 <main>
-<div class="panel">
+<div class="card">
+<h2>📊 Vue générale</h2>
+<p>Bienvenue dans l'administration YOUS CD.</p>
+<p>Joueurs enregistrés : <span class="stat">0</span></p>
+<p>Administrateurs : <span class="stat">1</span></p>
+</div>
+
+<div class="card">
+<h2>👥 Gestion des joueurs</h2>
+<p>Consulter et suivre les joueurs.</p>
+<button onclick="alert('Gestion des joueurs à connecter')">Voir les joueurs</button>
+</div>
+
+<div class="card">
+<h2>🛡️ Administrateurs</h2>
+<p>Gestion des accès administrateurs.</p>
+<button onclick="alert('Gestion des administrateurs à connecter')">Gérer les accès</button>
+</div>
+
+<div class="card">
+<h2>🚫 Bannissements</h2>
+<p>Suivi des sanctions et bannissements.</p>
+<button onclick="alert('Bannissements à connecter')">Voir les sanctions</button>
+</div>
+
+<div class="card">
 <h2>🎮 Modes de jeu</h2>
-<button onclick="mode('Solo')">Solo</button>
-<button onclick="mode('Duo')">Duo</button>
-<button onclick="mode('Squad')">Squad</button>
-<p id="status">Mode sélectionné : aucun</p>
+<p>Solo • Duo • Squad</p>
+<button onclick="alert('Modes de jeu à connecter')">Gérer les modes</button>
 </div>
-<div class="panel">
-<h2>🛡️ Administration</h2>
-<p>Gestion des joueurs : à développer</p>
-<p>Bannissements : à développer</p>
-</div>
-<div class="panel">
+
+<div class="card">
 <h2>🏆 YOUS TOURNAMENTS</h2>
-<p>Tournois et classements : à développer</p>
-</div>
-<div class="panel">
-<h2>⚙️ Performance</h2>
-<p>Objectif : jusqu'à 120 FPS selon l'appareil.</p>
+<p>Organisation des tournois et classements.</p>
+<button onclick="alert('Tournois à connecter')">Gérer les tournois</button>
 </div>
 </main>
+<footer>💜 YOUS CD SERVER — Community Project</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-function mode(value) {
-document.getElementById("status").textContent =
-"Mode sélectionné : " + value;
+const SUPABASE_URL = "https://ubakawjkkduzicmblsub.supabase.co";
+const SUPABASE_KEY = "sb_publishable_T_6_cfZBmwApDGS8CIMIjg_0-pD8DOn";
+const ADMIN_ID = "13d8cf41-95ce-4e9a-90f9-a07efa8fc9e4";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function verifyAdmin() {
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user || data.user.id !== ADMIN_ID) {
+    await client.auth.signOut();
+    window.location.replace("login.html");
+    return;
+  }
+
+  document.getElementById("status").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
 }
+
+document.getElementById("logout").addEventListener("click", async () => {
+  await client.auth.signOut();
+  window.location.replace("login.html");
+});
+
+verifyAdmin();
 </script>
 </body>
 </html>
